@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đếm Ngược Năm Mới 2026 🎆</title>
+
+<style>
+body{
+  margin:0;
+  background:black;
+  color:white;
+  font-family:system-ui,monospace;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+  text-align:center;
+}
+
+#container{
+  z-index:2;
+}
+
+#time{
+  font-size:64px;
+  letter-spacing:3px;
+}
+
+#countdown{
+  font-size:26px;
+  margin-top:10px;
+  opacity:.85;
+}
+
+button{
+  margin-top:20px;
+  padding:14px 36px;
+  font-size:20px;
+  border:none;
+  border-radius:40px;
+  background:linear-gradient(135deg,#ff4ecd,#ffae00);
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 30px #ff7;
+}
+
+.firework{
+  position:fixed;
+  width:6px;
+  height:6px;
+  background:gold;
+  border-radius:50%;
+  animation:explode 1.6s ease-out forwards;
+}
+
+@keyframes explode{
+  to{
+    transform:translate(
+      calc(-300px + 600px * var(--x)),
+      calc(-300px + 600px * var(--y))
+    );
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="container">
+  <div id="time">--:--:--</div>
+  <div id="countdown">Nhấn để bắt đầu đếm ngược</div>
+  <button onclick="start()">🎉 BẮT ĐẦU 🎉</button>
+</div>
+
+<audio id="music" src="happy-new-year.mp3"></audio>
+
+<script>
+const target = new Date("2026-01-01T00:00:00");
+let started = false;
+let exploded = false;
+
+function start(){
+  if(started) return;
+  started = true;
+  document.querySelector("button").style.display="none";
+  update();
+  setInterval(update,1000);
+}
+
+function update(){
+  const now = new Date();
+
+  // ⏰ đồng hồ thời gian thực
+  document.getElementById("time").innerText =
+    now.toLocaleTimeString("vi-VN");
+
+  const diff = target - now;
+
+  if(diff <= 0 && !exploded){
+    exploded = true;
+    document.getElementById("countdown").innerText =
+      "🎆 CHÚC MỪNG NĂM MỚI 2026 🎆";
+    document.getElementById("music").play();
+    startFireworks();
+    return;
+  }
+
+  if(diff > 0){
+    const h = Math.floor(diff / 1000 / 60 / 60);
+    const m = Math.floor(diff / 1000 / 60) % 60;
+    const s = Math.floor(diff / 1000) % 60;
+    document.getElementById("countdown").innerText =
+      `Còn ${h} giờ ${m} phút ${s} giây`;
+  }
+}
+
+/* 🎆 pháo hoa */
+function firework(){
+  const x = Math.random()*window.innerWidth;
+  const y = Math.random()*window.innerHeight;
+  for(let i=0;i<50;i++){
+    const f = document.createElement("div");
+    f.className="firework";
+    f.style.left = x+"px";
+    f.style.top = y+"px";
+    f.style.background =
+      `hsl(${Math.random()*360},100%,60%)`;
+    f.style.setProperty("--x",Math.random());
+    f.style.setProperty("--y",Math.random());
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1600);
+  }
+}
+
+function startFireworks(){
+  firework();
+  setInterval(firework,600);
+}
+</script>
+
+</body>
+</html>
